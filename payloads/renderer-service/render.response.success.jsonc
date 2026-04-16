@@ -1,0 +1,21 @@
+/*
+ * service: renderer-service
+ * kind: response variant "success"
+ * status: 200
+ */
+{
+  "url": "https://example.com",
+  "timestamp": "2026-04-15T12:00:00.000Z",
+  "scripts": [
+    {
+      "src": "https://cdn.example.com/analytics.js",
+      "type": "text/javascript",
+      "async": true,
+      "defer": false,
+      "loadedAt": "static",
+      "loadOrder": 1
+    }
+  ],
+  "consoleLogs": [],
+  "violations": []
+}

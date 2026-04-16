@@ -1,0 +1,14 @@
+/*
+ * service: audit-api
+ * kind: error envelope (status 422)
+ */
+{
+  "error": "Validation failed.",
+  "validation_errors": {
+    "url": ["The url field is required."]
+  },
+  "_hint": "The url field is required. See the help link for field requirements.",
+  "_links": {
+    "help": "/api/audit/help"
+  }
+}

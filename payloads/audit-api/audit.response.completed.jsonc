@@ -1,0 +1,18 @@
+/*
+ * service: audit-api
+ * kind: response variant "completed"
+ */
+{
+  "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "status": "completed",
+  "url": "https://example.com",
+  "scripts": [
+    {
+      "src": "https://cdn.example.com/analytics.js",
+      "category": "analytics",
+      "risk_level": "low",
+      "description": "First-party analytics script."
+    }
+  ],
+  "summary": "1 script found. No high-risk items detected."
+}

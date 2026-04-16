@@ -1,0 +1,15 @@
+/*
+ * service: renderer-service
+ * kind: error envelope (status 422)
+ */
+{
+  "error": "Validation failed.",
+  "code": "INVALID_REQUEST",
+  "validation_errors": {
+    "url": ["The url field is required."]
+  },
+  "_hint": "The url field is required. See the help link for field requirements.",
+  "_links": {
+    "help": "/render/help"
+  }
+}

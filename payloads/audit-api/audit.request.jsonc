@@ -1,0 +1,8 @@
+/*
+ * POST /api/audit
+ * service: audit-api
+ * kind: request example
+ */
+{
+  "url": "https://example.com"
+}

@@ -1,0 +1,44 @@
+name: Regenerate architecture docs
+
+on:
+  repository_dispatch:
+    types: [service-updated]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regenerate-architecture
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Regenerate
+        env:
+          HELP_BEARER_RENDERER_SERVICE: ${{ secrets.HELP_BEARER_RENDERER_SERVICE }}
+        run: node scripts/regenerate.mjs
+
+      - name: Commit changes
+        run: |
+          git config user.name "architecture-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git add README.md diagrams payloads
+            git commit -m "chore: regenerate architecture docs [skip ci]"
+            git push
+          else
+            echo "No changes to commit."
+          fi

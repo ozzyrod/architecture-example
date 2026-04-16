@@ -1,0 +1,9 @@
+/*
+ * POST /render
+ * service: renderer-service
+ * kind: request example
+ */
+{
+  "url": "https://example.com",
+  "timeout": 30
+}

@@ -1,0 +1,51 @@
+// services.jsonc — the registry this repo regenerates docs from.
+// Each entry lists one service and the /help URLs the regeneration
+// script should fetch. See README.md for full documentation.
+{
+  "services": [
+    {
+      "name": "renderer-service",
+      "description": "Headless browser renderer for page analysis.",
+      "repo": "your-org/renderer-service",
+      "runtime": "Node/Express on Fly.io",
+      "rootUrl": "https://renderer.example.com",
+      "help": [
+        {
+          "slug": "render",
+          "url": "https://renderer.example.com/render/help",
+          "auth": "bearer"
+        },
+        {
+          "slug": "health",
+          "url": "https://renderer.example.com/health/help",
+          "auth": "bearer"
+        }
+      ],
+      "consumers": ["audit-api"]
+    },
+    {
+      "name": "audit-api",
+      "description": "API that orchestrates page audits and enriches results.",
+      "repo": "your-org/audit-api",
+      "runtime": "PHP Laravel",
+      "rootUrl": "https://api.example.com",
+      "help": [
+        {
+          "slug": "audit",
+          "url": "https://api.example.com/api/audit/help",
+          "auth": "none"
+        }
+      ],
+      "consumers": ["dashboard"]
+    },
+    {
+      "name": "dashboard",
+      "description": "Frontend dashboard for viewing audit results.",
+      "repo": "your-org/dashboard",
+      "runtime": "Next.js on Vercel",
+      "rootUrl": "https://dashboard.example.com",
+      "help": [],
+      "consumers": []
+    }
+  ]
+}
